@@ -1,0 +1,27 @@
+
+name: SILVA CLOUD RDP V1
+
+on:
+  workflow_dispatch:
+    inputs:
+      sistema:
+        description: "Escolha o sistema"
+        required: true
+        type: choice
+        options:
+          - Ubuntu
+          - Windows Server
+
+jobs:
+  solicitar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Iniciar sistema
+        run: echo "SILVA CLOUD RDP iniciado"
+
+      - name: Sistema escolhido
+        run: echo "Sistema: ${{ inputs.sistema }}"
+
+      - name: Finalizar teste
+        run: echo "Automacao executada!"
